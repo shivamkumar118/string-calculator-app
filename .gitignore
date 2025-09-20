@@ -1,0 +1,56 @@
+# Dependencies
+node_modules/
+backend/vendor/bundle/
+
+# Logs
+*.log
+backend/log/*.log
+
+# Runtime data
+backend/tmp/pids/
+backend/tmp/sockets/
+backend/tmp/cache/
+backend/tmp/restart.txt
+
+# Environment variables
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Rails specific
+backend/storage/
+backend/tmp/
+backend/log/
+backend/config/master.key
+
+# Frontend build
+frontend/dist/
+frontend/.vite/
+
+# Database
+*.sqlite3
+*.sqlite3-journal
+
+# Coverage reports
+coverage/
+
+# Backup files
+*.bak
+*.backup
