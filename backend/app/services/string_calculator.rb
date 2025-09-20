@@ -4,6 +4,9 @@ class StringCalculator
   def self.add(numbers)
     return 0 if numbers.empty?
 
+    # Unescape newlines from JSON
+    numbers = numbers.gsub('\\n', "\n")
+
     # Handle custom delimiter
     if numbers.start_with?('//')
       delimiter, numbers = parse_custom_delimiter(numbers)
@@ -12,7 +15,14 @@ class StringCalculator
     end
 
     # Split by delimiter and convert to integers
-    number_array = numbers.split(delimiter).map(&:strip).reject(&:empty?).map(&:to_i)
+    number_array = numbers.split(delimiter).map(&:strip).reject(&:empty?)
+    
+    # Validate that all parts are valid numbers
+    number_array.each do |num_str|
+      raise ArgumentError, 'Invalid input format' unless num_str.match?(/^-?\d+$/)
+    end
+    
+    number_array = number_array.map(&:to_i)
 
     # Check for negative numbers
     negative_numbers = number_array.select(&:negative?)
