@@ -1,4 +1,6 @@
 class StringCalculator
+  class NegativeNumberError < StandardError; end
+
   def self.add(numbers)
     return 0 if numbers.empty?
 
@@ -11,6 +13,13 @@ class StringCalculator
 
     # Split by delimiter and convert to integers
     number_array = numbers.split(delimiter).map(&:strip).reject(&:empty?).map(&:to_i)
+
+    # Check for negative numbers
+    negative_numbers = number_array.select(&:negative?)
+    if negative_numbers.any?
+      raise NegativeNumberError, "negative numbers not allowed #{negative_numbers.join(', ')}"
+    end
+
     number_array.sum
   end
 
